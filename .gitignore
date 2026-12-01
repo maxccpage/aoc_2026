@@ -1,0 +1,10 @@
+node_modules
+*.temp.*
+*/**/*.temp.*
+src/day*/input.txt
+src/day*/test*.txt
+*.log
+*/**/*.log
+.idea
+.vscode
+.env
