@@ -7,4 +7,6 @@ src/day*/test*.txt
 */**/*.log
 .idea
 .vscode
+.cursor/skills/
+.aoc-cache/
 .env
