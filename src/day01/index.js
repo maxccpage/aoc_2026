@@ -1,7 +1,7 @@
 import run from "aocrunner"
 import { inputIterator, readSibling } from "../utils/index.js"
 
-const part1 = (rawInput) => {
+const getCountMap = (rawInput) => {
   const counts = {}
 
   inputIterator(rawInput)((line) => {
@@ -9,20 +9,31 @@ const part1 = (rawInput) => {
     counts[id] = (counts[id] || 0) + 1
   })
 
+  return counts
+}
+
+const getProduct = (orderedSet) => {
+  return orderedSet[0] * orderedSet[1] * orderedSet[2]
+}
+
+const part1 = (rawInput) => {
+  const counts = getCountMap(rawInput)
+
   const ordered = Object.entries(counts).sort((a, b) => b[1] - a[1])
 
   const top3 = ordered.slice(0, 3).map(([id]) => Number(id))
-  const product = top3[0] * top3[1] * top3[2]
 
-  return product
+  return getProduct(top3)
 }
 
 const part2 = (rawInput) => {
-  inputIterator(rawInput)((line, index) => {
-    // Code here
-  })
+  const counts = getCountMap(rawInput)
 
-  return
+  const ordered = Object.entries(counts).sort((a, b) => a[1] - b[1])
+
+  const top3 = ordered.slice(0, 3).map(([id]) => Number(id))
+
+  return getProduct(top3)
 }
 
 run({
@@ -40,7 +51,7 @@ run({
     tests: [
       {
         input: readSibling(import.meta.url, "test.txt"),
-        expected: "",
+        expected: 193050,
       },
     ],
     solution: part2,
