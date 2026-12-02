@@ -10,20 +10,18 @@ const colourIndexMap = {
   v: 5,
 }
 
+const distanceBetween = (fromIndex, toIndex) => {
+  const distance = toIndex - fromIndex
+  return distance <= 0 ? distance + 6 : distance
+}
+
 const part1 = (rawInput) => {
   let current_color_index = 0
   let total_steps = 0
 
   for (let color of rawInput) {
-    let target_index = colourIndexMap[color]
-    let distance = target_index - current_color_index
-
-    if (distance <= 0) {
-      total_steps += distance + 6
-    } else {
-      total_steps += distance
-    }
-
+    const target_index = colourIndexMap[color]
+    total_steps += distanceBetween(current_color_index, target_index)
     current_color_index = target_index
   }
 
@@ -31,11 +29,34 @@ const part1 = (rawInput) => {
 }
 
 const part2 = (rawInput) => {
-  inputIterator(rawInput)((line, index) => {
-    // Code here
-  })
+  const colorCounts = {}
+  for (const color of rawInput) {
+    colorCounts[color] = (colorCounts[color] || 0) + 1
+  }
 
-  return
+  let current_color_index = 0
+  let total_steps = 0
+
+  for (let i = 0; i < rawInput.length; i++) {
+    let bestColor = null
+    let bestDistance = -1
+
+    for (const color of Object.keys(colorCounts)) {
+      if (colorCounts[color] === 0) continue
+
+      const d = distanceBetween(current_color_index, colourIndexMap[color])
+      if (d > bestDistance) {
+        bestDistance = d
+        bestColor = color
+      }
+    }
+
+    total_steps += bestDistance
+    colorCounts[bestColor] -= 1
+    current_color_index = colourIndexMap[bestColor]
+  }
+
+  return total_steps
 }
 
 run({
@@ -60,5 +81,5 @@ run({
   },
   trimTestInputs: true,
   // Keep true until example tests pass, then set false to run real input / submit.
-  onlyTests: true,
+  onlyTests: false,
 })
