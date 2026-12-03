@@ -22,21 +22,21 @@
         "solved": true,
         "result": "3337",
         "attempts": [],
-        "time": 0.129208
+        "time": 0.261666
       },
       "part2": {
         "solved": true,
         "result": "5539",
         "attempts": [],
-        "time": 0.463458
+        "time": 0.289958
       }
     },
     {
       "part1": {
-        "solved": false,
-        "result": null,
+        "solved": true,
+        "result": "390",
         "attempts": [],
-        "time": null
+        "time": 32.489583
       },
       "part2": {
         "solved": false,
