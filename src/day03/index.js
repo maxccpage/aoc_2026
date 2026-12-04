@@ -24,6 +24,40 @@ const getCorners = (row, col, s) => [
 
 const isTree = (cell) => cell === "#"
 
+const collectTrees = (grid) => {
+  const trees = []
+  for (let row = 0; row < grid.length; row++) {
+    for (let col = 0; col < grid[row].length; col++) {
+      if (isTree(grid[row][col])) trees.push([row, col])
+    }
+  }
+  return trees
+}
+
+const otherCornersFromSide = ([r1, c1], [r2, c2]) => {
+  const dx = r2 - r1
+  const dy = c2 - c1
+  return [
+    [
+      [r1 - dy, c1 + dx],
+      [r2 - dy, c2 + dx],
+    ],
+    [
+      [r1 + dy, c1 - dx],
+      [r2 + dy, c2 - dx],
+    ],
+  ]
+}
+
+const isTreeAt = (grid, row, col) =>
+  isInBounds(grid, row, col) && isTree(grid[row][col])
+
+const squareKey = (corners) =>
+  corners
+    .map(([r, c]) => `${r},${c}`)
+    .sort()
+    .join("|")
+
 const part1 = (rawInput) => {
   const grid = buildGrid(rawInput)
   const height = grid.length
@@ -46,11 +80,24 @@ const part1 = (rawInput) => {
 }
 
 const part2 = (rawInput) => {
-  inputIterator(rawInput)((line, index) => {
-    // Code here
-  })
+  const grid = buildGrid(rawInput)
+  const trees = collectTrees(grid)
+  const seen = new Set()
 
-  return
+  for (let i = 0; i < trees.length; i++) {
+    for (let j = i + 1; j < trees.length; j++) {
+      const a = trees[i]
+      const b = trees[j]
+
+      for (const [c, d] of otherCornersFromSide(a, b)) {
+        if (!isTreeAt(grid, c[0], c[1])) continue
+        if (!isTreeAt(grid, d[0], d[1])) continue
+        seen.add(squareKey([a, b, c, d]))
+      }
+    }
+  }
+
+  return seen.size
 }
 
 run({
@@ -75,5 +122,5 @@ run({
   },
   trimTestInputs: true,
   // Keep true until example tests pass, then set false to run real input / submit.
-  onlyTests: true,
+  onlyTests: false,
 })
