@@ -61,5 +61,5 @@ run({
   },
   trimTestInputs: true,
   // Keep true until example tests pass, then set false to run real input / submit.
-  onlyTests: false,
+  onlyTests: true,
 })
