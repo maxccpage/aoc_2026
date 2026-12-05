@@ -12,7 +12,7 @@ const canPrintWithLength = (barcode, len) => {
     if (slot[k] === null) {
       slot[k] = color
     } else if (slot[k] !== color) {
-      return false // two known colors fight for the same stamp slot
+      return false
     }
   }
 
@@ -35,11 +35,8 @@ const part1 = (rawInput) => {
 }
 
 const part2 = (rawInput) => {
-  inputIterator(rawInput)((line, index) => {
-    // Code here
-  })
-
-  return
+  const barcode = rawInput.replaceAll("\n", "")
+  return minInstructions(barcode)
 }
 
 run({
@@ -56,8 +53,8 @@ run({
   part2: {
     tests: [
       {
-        input: readSibling(import.meta.url, "test.txt"),
-        expected: "",
+        input: readSibling(import.meta.url, "test2.txt"),
+        expected: 16,
       },
     ],
     solution: part2,
